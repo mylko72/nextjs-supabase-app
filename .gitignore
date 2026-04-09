@@ -34,6 +34,9 @@ yarn-error.log*
 .env*.local
 .env
 
+# Claude 로컬 환경 변수 (secret 포함)
+.claude/.claude-env
+
 # vercel
 .vercel
 
