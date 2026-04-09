@@ -5,6 +5,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 
+import { GoogleLoginButton } from "@/components/google-login-button"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -108,6 +109,22 @@ export function SignUpForm({
                 {isLoading ? "Creating an account..." : "Sign up"}
               </Button>
             </div>
+            {/* 이메일/비밀번호와 소셜 로그인 구분선 */}
+            <div className="relative my-4">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-gray-300" />
+              </div>
+              <div className="relative flex justify-center text-sm">
+                <span className="bg-white px-2 text-gray-500 dark:bg-card dark:text-gray-400">
+                  또는
+                </span>
+              </div>
+            </div>
+            {/* 구글 OAuth: 신규 사용자면 자동 가입, 기존 사용자면 로그인으로 처리 */}
+            <GoogleLoginButton
+              label="구글로 회원가입"
+              loadingLabel="처리 중..."
+            />
             <div className="mt-4 text-center text-sm">
               Already have an account?{" "}
               <Link href="/auth/login" className="underline underline-offset-4">

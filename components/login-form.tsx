@@ -5,6 +5,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 
+import { GoogleLoginButton } from "@/components/google-login-button"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -95,6 +96,15 @@ export function LoginForm({
                 {isLoading ? "Logging in..." : "Login"}
               </Button>
             </div>
+            <div className="relative my-4">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-gray-300" />
+              </div>
+              <div className="relative flex justify-center text-sm">
+                <span className="bg-white px-2 text-gray-500">또는</span>
+              </div>
+            </div>
+            <GoogleLoginButton />
             <div className="mt-4 text-center text-sm">
               Don&apos;t have an account?{" "}
               <Link
