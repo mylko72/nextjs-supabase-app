@@ -30,7 +30,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/notification-hook.sh"
+            "command": "node .claude/hooks/slack-notify.js Notification"
+          },
+          {
+            "type": "command",
+            "command": "node .claude/hooks/kakao-notify.js Notification"
           }
         ]
       }
@@ -41,7 +45,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/stop-hook.sh"
+            "command": "node .claude/hooks/slack-notify.js Stop"
+          },
+          {
+            "type": "command",
+            "command": "node .claude/hooks/kakao-notify.js Stop"
           }
         ]
       }

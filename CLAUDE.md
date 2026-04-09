@@ -7,6 +7,7 @@
 Next.js App Router와 Supabase를 사용하는 스타터 킷입니다. 쿠키 기반의 세션을 활용한 풀스택 인증을 구현하고 로그인, 회원가입, 비밀번호 복구, 보호된 라우트 예제를 포함합니다.
 
 **핵심 스택:**
+
 - Next.js (최신, App Router)
 - Supabase 백엔드 및 인증
 - TypeScript
@@ -75,11 +76,13 @@ Supabase 프로젝트의 API 설정에서 찾을 수 있습니다. 레거시 ano
 ### 클라이언트 생성
 
 **브라우저 클라이언트** (`lib/supabase/client.ts`):
+
 - 클라이언트 컴포넌트와 이벤트 핸들러에서 사용
 - `@supabase/ssr`의 `createBrowserClient` 사용
 - 무상태이므로 여러 렌더링에서 안전하게 호출 가능
 
 **서버 클라이언트** (`lib/supabase/server.ts`):
+
 - 서버 컴포넌트와 라우트 핸들러에서 사용
 - `@supabase/ssr`의 `createServerClient` 사용
 - Next.js cookies API를 통한 쿠키 기반 세션 저장
@@ -103,17 +106,20 @@ Supabase 프로젝트의 API 설정에서 찾을 수 있습니다. 레거시 ano
 **들여쓰기:** 2칸
 
 **네이밍:**
+
 - 변수/함수: `camelCase`
 - 컴포넌트/클래스: `PascalCase`
 - 상수: `UPPER_SNAKE_CASE` (사용할 경우)
 
 **코드 스타일:**
+
 - TypeScript strict 모드 활성화
 - import 순서: React → Next.js → 외부 → 로컬
 - 내부 import는 `@/` 경로 별칭 사용
 - Tailwind 클래스는 조건부 스타일링을 위해 `cn()` 유틸리티 사용
 
 **컴포넌트:**
+
 - 함수형 컴포넌트 선호
 - 인터랙티브 클라이언트 컴포넌트에 `'use client'` 지시어 사용
 - shadcn/ui 컴포넌트는 기본적으로 RSC 호환
@@ -141,11 +147,11 @@ Supabase 프로젝트의 API 설정에서 찾을 수 있습니다. 레거시 ano
 ### 서버 컴포넌트에서 데이터 조회
 
 ```typescript
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server"
 
 export default async function Page() {
-  const supabase = await createClient();
-  const { data } = await supabase.from("table_name").select();
+  const supabase = await createClient()
+  const { data } = await supabase.from("table_name").select()
   // ...
 }
 ```
@@ -153,16 +159,16 @@ export default async function Page() {
 ### 클라이언트 컴포넌트에서 인증 사용
 
 ```typescript
-'use client';
+"use client"
 
-import { createClient } from "@/lib/supabase/client";
+import { createClient } from "@/lib/supabase/client"
 
 export default function MyComponent() {
-  const supabase = createClient();
-  
+  const supabase = createClient()
+
   const handleSignOut = async () => {
-    await supabase.auth.signOut();
-  };
+    await supabase.auth.signOut()
+  }
   // ...
 }
 ```
